@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import Icon from "@/components/ui/icon";
 
+const IMG_LOGO = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/afc004fb-24c6-4324-a324-78a808805e28.jpg";
 const IMG_CHEESECAKE = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/4f069300-191d-49ab-82f5-17f13193cc8f.jpg";
 const IMG_ASSORTED = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/bb7ea888-7176-4436-9e88-eafe450c520a.jpg";
 const IMG_CAKE = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/c36dc05e-727d-4add-ad76-996f7b67fb1b.jpg";
@@ -109,9 +110,7 @@ export default function Index() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#e8d5c0]/60">
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
           <button onClick={() => scrollTo("Home")} className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#c5693a] flex items-center justify-center">
-              <span className="text-white text-xs font-bold">DD</span>
-            </div>
+            <img src={IMG_LOGO} alt="Delectable Desserts Logo" className="w-10 h-10 rounded-full object-cover border border-[#e8d5c0]" />
             <span className="font-display text-base font-semibold text-[#1a1410] tracking-tight hidden sm:block">Delectable Desserts</span>
           </button>
           <div className="hidden md:flex items-center gap-7">
@@ -125,12 +124,14 @@ export default function Index() {
               </button>
             ))}
           </div>
-          <button
-            onClick={() => scrollTo("Products")}
+          <a
+            href="https://delectabledesserts.ca"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden md:block bg-[#c5693a] text-white text-xs tracking-widest uppercase font-semibold px-5 py-2.5 rounded-full hover:bg-[#a8562e] transition-colors"
           >
             Order Now
-          </button>
+          </a>
           <button className="md:hidden text-[#7a6858]" onClick={() => setMenuOpen(!menuOpen)}>
             <Icon name={menuOpen ? "X" : "Menu"} size={22} />
           </button>
@@ -145,9 +146,9 @@ export default function Index() {
               {link}
             </button>
           ))}
-          <button onClick={() => scrollTo("Products")} className="mt-2 bg-[#c5693a] text-white text-sm tracking-widest uppercase font-semibold px-8 py-3 rounded-full">
+          <a href="https://delectabledesserts.ca" target="_blank" rel="noopener noreferrer" className="mt-2 bg-[#c5693a] text-white text-sm tracking-widest uppercase font-semibold px-8 py-3 rounded-full">
             Order Now
-          </button>
+          </a>
         </div>
       )}
 
@@ -177,9 +178,9 @@ export default function Index() {
               Specialty cheesecakes, mousse cakes, cupcakes & more — handcrafted for every celebration in Dartmouth, Nova Scotia.
             </p>
             <div className="flex flex-wrap gap-3">
-              <button onClick={() => scrollTo("Products")} className="bg-[#c5693a] text-white text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#a8562e] transition-colors">
+              <a href="https://delectabledesserts.ca" target="_blank" rel="noopener noreferrer" className="bg-[#c5693a] text-white text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#a8562e] transition-colors">
                 Shop Now
-              </button>
+              </a>
               <button onClick={() => scrollTo("Menu")} className="border border-[#c5693a] text-[#c5693a] text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#fdf0e8] transition-colors">
                 View Menu
               </button>
@@ -304,9 +305,9 @@ export default function Index() {
                   </div>
                   <div className="text-right">
                     <div className="text-[#c5693a] font-bold text-xl">{p.price}</div>
-                    <button className="mt-1 text-xs text-[#c5693a] underline underline-offset-2 hover:text-[#a8562e] transition-colors">
+                    <a href="https://delectabledesserts.ca" target="_blank" rel="noopener noreferrer" className="mt-1 text-xs text-[#c5693a] underline underline-offset-2 hover:text-[#a8562e] transition-colors">
                       Order
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -362,7 +363,7 @@ export default function Index() {
           </div>
           <div className="mt-10 text-center">
             <a
-              href="https://maps.google.com"
+              href="https://www.google.com/maps/place/Delectable+Desserts+Specialty+Bakery/@44.6772,-63.5922,17z"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-[#c5693a] text-sm font-semibold hover:underline"
@@ -394,7 +395,7 @@ export default function Index() {
                   </div>
                   <div>
                     <div className="text-xs tracking-widest uppercase text-[#9a8878] mb-1">Location</div>
-                    <p className="text-[#1a1410] text-sm leading-relaxed">50 Eileen Stubbs Ave, Unit 112<br />Dartmouth, NS B3B 0M7</p>
+                    <a href="https://maps.google.com/?q=50+Eileen+Stubbs+Ave+Unit+112+Dartmouth+NS" target="_blank" rel="noopener noreferrer" className="text-[#1a1410] text-sm leading-relaxed hover:text-[#c5693a] transition-colors">50 Eileen Stubbs Ave, Unit 112<br />Dartmouth, NS B3B 0M7</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -412,7 +413,7 @@ export default function Index() {
                   </div>
                   <div>
                     <div className="text-xs tracking-widest uppercase text-[#9a8878] mb-1">Phone</div>
-                    <p className="text-[#1a1410] text-sm">(902) 468-2700</p>
+                    <a href="tel:+19024682700" className="text-[#1a1410] text-sm hover:text-[#c5693a] transition-colors">(902) 468-2700</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -421,7 +422,7 @@ export default function Index() {
                   </div>
                   <div>
                     <div className="text-xs tracking-widest uppercase text-[#9a8878] mb-1">Website</div>
-                    <p className="text-[#1a1410] text-sm">delectabledesserts.ca</p>
+                    <a href="https://delectabledesserts.ca" target="_blank" rel="noopener noreferrer" className="text-[#1a1410] text-sm hover:text-[#c5693a] transition-colors">delectabledesserts.ca</a>
                   </div>
                 </div>
               </div>
@@ -471,9 +472,7 @@ export default function Index() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#c5693a] flex items-center justify-center">
-                <span className="text-white text-sm font-bold">DD</span>
-              </div>
+              <img src={IMG_LOGO} alt="Delectable Desserts Logo" className="w-10 h-10 rounded-full object-cover border border-white/20" />
               <div>
                 <div className="font-display text-white text-base font-medium">Delectable Desserts</div>
                 <div className="text-white/40 text-xs">Specialty Bakery · Dartmouth, NS</div>
@@ -489,7 +488,11 @@ export default function Index() {
           </div>
           <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
             <p className="text-white/25 text-xs">© 2026 Delectable Desserts Specialty Bakery · All rights reserved</p>
-            <p className="text-white/25 text-xs">(902) 468-2700 · delectabledesserts.ca</p>
+            <p className="text-white/25 text-xs">
+              <a href="tel:+19024682700" className="hover:text-[#c5693a] transition-colors">(902) 468-2700</a>
+              {" · "}
+              <a href="https://delectabledesserts.ca" target="_blank" rel="noopener noreferrer" className="hover:text-[#c5693a] transition-colors">delectabledesserts.ca</a>
+            </p>
           </div>
         </div>
       </footer>
