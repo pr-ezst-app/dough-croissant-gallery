@@ -1,56 +1,83 @@
 import { useState, useEffect, useRef } from "react";
 import Icon from "@/components/ui/icon";
 
-const SOURDOUGH_IMG = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/aca46f28-e095-4581-99fb-2625799ef052.jpg";
-const CROISSANT_IMG = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/b57b82e0-5fa6-4df5-9e89-9117ec72f011.jpg";
-const DISPLAY_IMG = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/82f643a9-7c74-4b56-b4c6-fbcf9802e07a.jpg";
+const IMG_CHEESECAKE = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/4f069300-191d-49ab-82f5-17f13193cc8f.jpg";
+const IMG_ASSORTED = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/bb7ea888-7176-4436-9e88-eafe450c520a.jpg";
+const IMG_CAKE = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/c36dc05e-727d-4add-ad76-996f7b67fb1b.jpg";
+const IMG_CUPCAKES = "https://cdn.ezst.app/projects/0dc24af4-1774-4185-92f2-9ccc38e13fa9/files/9ae8440d-471a-4d28-8ff3-caa5b802b029.jpg";
 
-const NAV_LINKS = ["Home", "Gallery", "Menu", "About", "Testimonials", "Contact"];
+const NAV_LINKS = ["Home", "Menu", "Products", "Reviews", "Contact"];
 
-const MENU_ITEMS = [
-  { category: "Breads", items: [
-    { name: "Classic Sourdough", desc: "72-hour cold ferment, crispy crust, open crumb", price: "£6.50" },
-    { name: "Seeded Rye", desc: "Dark rye with sunflower, pumpkin & sesame seeds", price: "£7.00" },
-    { name: "Honey Oat Loaf", desc: "Soft, slightly sweet, perfect for toast", price: "£5.50" },
-  ]},
-  { category: "Viennoiserie", items: [
-    { name: "Butter Croissant", desc: "Pure French butter, 27 flaky layers", price: "£3.20" },
-    { name: "Almond Croissant", desc: "Frangipane filled, toasted almond crown", price: "£3.80" },
-    { name: "Pain au Chocolat", desc: "Valrhona dark chocolate, twice baked", price: "£3.50" },
-  ]},
-  { category: "Specials", items: [
-    { name: "Cardamom Morning Bun", desc: "Today's special — orange zest & cardamom sugar", price: "£3.00" },
-    { name: "Cinnamon Roll", desc: "Sticky glaze, generous swirl, baked fresh at 7am", price: "£3.50" },
-    { name: "Seasonal Tart", desc: "Ask us — changes daily with the freshest fruits", price: "£4.50" },
-  ]},
+const MENU_CATEGORIES = [
+  {
+    name: "Cheesecakes",
+    emoji: "🍰",
+    items: [
+      { name: "Chocolate Cheesecake", desc: "Rich dark chocolate ganache on a chocolate cookie crust", price: "from $35" },
+      { name: "Passion Fruit Cheesecake", desc: "Tropical passion fruit glaze, light & tangy", price: "from $35" },
+      { name: "Salted Caramel Cheesecake", desc: "Buttery caramel ribbons, fleur de sel finish", price: "from $35" },
+      { name: "Peanut Butter Cheesecake", desc: "Silky peanut butter mousse, chocolate drizzle", price: "from $35" },
+    ],
+  },
+  {
+    name: "Layer Cakes",
+    emoji: "🎂",
+    items: [
+      { name: "The Darkside", desc: "Triple chocolate mousse, deeply indulgent", price: "from $60" },
+      { name: "White Chocolate Raspberry", desc: "Fluffy layers, fresh raspberry compote", price: "from $60" },
+      { name: "Rainbow Haven", desc: "Vibrant rainbow layers, vanilla buttercream", price: "from $55" },
+      { name: "Lemon Blueberry", desc: "Bright lemon curd, wild blueberry compote", price: "from $55" },
+    ],
+  },
+  {
+    name: "Cupcakes & Minis",
+    emoji: "🧁",
+    items: [
+      { name: "Cupcake Dozen", desc: "Choice of flavors, swirled buttercream, custom decoration", price: "from $36" },
+      { name: "Mini Cake Sampler", desc: "Assorted mini cakes — perfect for events", price: "from $40" },
+      { name: "Mini Cheesecake Sampler", desc: "6 flavors, individually portioned", price: "from $30" },
+      { name: "Blueberry Scones", desc: "Buttery, sweet, legendary. Order early — sell out fast!", price: "from $12" },
+    ],
+  },
 ];
 
-const GALLERY_IMAGES = [
-  { src: SOURDOUGH_IMG, label: "Artisan Sourdough" },
-  { src: CROISSANT_IMG, label: "Butter Croissants" },
-  { src: DISPLAY_IMG, label: "Daily Display" },
-  { src: SOURDOUGH_IMG, label: "Fresh From Oven" },
-  { src: CROISSANT_IMG, label: "Morning Pastries" },
-  { src: DISPLAY_IMG, label: "The Full Spread" },
+const PRODUCTS = [
+  { name: "Haligonian 10\"", sub: "Serves 16–20 · With decoration", price: "$100", img: IMG_CAKE, tag: "Popular" },
+  { name: "Haligonian 8\"", sub: "Serves 10–12 · With decoration", price: "$80", img: IMG_CHEESECAKE, tag: "" },
+  { name: "Haligonian 7\"", sub: "Serves 6–8 · With decoration", price: "$70", img: IMG_ASSORTED, tag: "" },
+  { name: "Haligonian 10\"", sub: "Serves 16–20 · No decoration", price: "$85", img: IMG_CAKE, tag: "" },
+  { name: "Haligonian 8\"", sub: "Serves 10–12 · No decoration", price: "$70", img: IMG_ASSORTED, tag: "" },
+  { name: "Haligonian 7\"", sub: "Serves 6–8 · No decoration", price: "$60", img: IMG_CUPCAKES, tag: "Best value" },
 ];
 
-const TESTIMONIALS = [
-  { name: "Sarah M.", rating: 5, text: "The sourdough here has completely ruined supermarket bread for me. Worth every penny and every early alarm to get there before it sells out.", location: "Dartmouth" },
-  { name: "James T.", rating: 5, text: "I drive 25 minutes every Saturday morning. The almond croissant alone justifies the trip. Truly the best bakery in Devon.", location: "Totnes" },
-  { name: "Emily R.", rating: 5, text: "Discovered this gem last summer and I've never looked back. The team is warm, the bread is extraordinary, and the shop smells like heaven.", location: "Dartmouth" },
-  { name: "Oliver K.", rating: 5, text: "As a chef, I'm particular about bread. This is the real deal — proper fermentation, beautiful scoring, incredible flavour. Bravo.", location: "Kingsbridge" },
+const REVIEWS = [
+  { name: "Aabir A.", stars: 5, text: "Ordered twice and never disappointed — fresh, tasty, and perfect for any occasion. Would recommend to anyone!", date: "3 months ago" },
+  { name: "M C", stars: 5, text: "Dennis and his team were extremely responsive and delivered a custom cake that exceeded expectations and tasted fantastic.", date: "4 months ago" },
+  { name: "Ayesha B.", stars: 5, text: "Ordering from Delectable Desserts was another level!! Absolutely delicious — a cake you'd want for multiple days after a birthday.", date: "11 months ago" },
+  { name: "Colleen C.", stars: 5, text: "Melt in your mouth, fluffy cream, variety of flavors. And their blueberry scones are out of this world. Like nothing I've ever tasted.", date: "3 years ago" },
+  { name: "Gillian P.", stars: 5, text: "I ordered a large bundle for a 60th birthday — carrot cake, cupcakes, cookies, macaroons, tarts and scones. Each and every one a delight!", date: "a year ago" },
+  { name: "Jim F.", stars: 5, text: "Called on VERY short notice — previous vendor fell through for my daughter's wedding. Within 3 hours Dennis had the order ready. Incredible!", date: "3 years ago" },
+];
+
+const GALLERY = [
+  { src: IMG_CHEESECAKE, label: "Signature Cheesecakes" },
+  { src: IMG_ASSORTED, label: "Specialty Desserts" },
+  { src: IMG_CAKE, label: "Celebration Cakes" },
+  { src: IMG_CUPCAKES, label: "Cupcake Collections" },
+  { src: IMG_CHEESECAKE, label: "Mini Samplers" },
+  { src: IMG_ASSORTED, label: "Custom Orders" },
 ];
 
 export default function Index() {
   const [activeSection, setActiveSection] = useState("Home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState("Breads");
-  const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
+  const [activeCategory, setActiveCategory] = useState("Cheesecakes");
+  const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set(["Home"]));
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
-    NAV_LINKS.forEach((link) => {
+    [...NAV_LINKS, "Gallery"].forEach((link) => {
       const el = sectionRefs.current[link];
       if (!el) return;
       const obs = new IntersectionObserver(
@@ -60,7 +87,7 @@ export default function Index() {
             setVisibleSections((prev) => new Set([...prev, link]));
           }
         },
-        { threshold: 0.2 }
+        { threshold: 0.15 }
       );
       obs.observe(el);
       observers.push(obs);
@@ -73,46 +100,52 @@ export default function Index() {
     setMenuOpen(false);
   };
 
-  const isVisible = (id: string) => visibleSections.has(id);
+  const vis = (id: string) => visibleSections.has(id);
 
   return (
-    <div className="bg-[#0e0c0a] text-[#f5f0ea] font-body min-h-screen">
+    <div className="bg-[#faf7f4] text-[#1a1410] font-body min-h-screen">
+
       {/* NAV */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 bg-[#0e0c0a]/90 backdrop-blur-sm border-b border-white/5">
-        <button onClick={() => scrollTo("Home")} className="font-display text-xl tracking-[0.2em] uppercase text-[#e8c98a] hover:text-white transition-colors">
-          Dartmouth<span className="text-white/40 mx-2">×</span>Bakes
-        </button>
-        <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <button
-              key={link}
-              onClick={() => scrollTo(link)}
-              className={`text-xs tracking-[0.15em] uppercase transition-colors hover:text-[#e8c98a] ${activeSection === link ? "text-[#e8c98a]" : "text-white/50"}`}
-            >
-              {link}
-            </button>
-          ))}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#e8d5c0]/60">
+        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+          <button onClick={() => scrollTo("Home")} className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-[#c5693a] flex items-center justify-center">
+              <span className="text-white text-xs font-bold">DD</span>
+            </div>
+            <span className="font-display text-base font-semibold text-[#1a1410] tracking-tight hidden sm:block">Delectable Desserts</span>
+          </button>
+          <div className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.map((link) => (
+              <button
+                key={link}
+                onClick={() => scrollTo(link)}
+                className={`text-xs tracking-[0.1em] uppercase font-medium transition-colors ${activeSection === link ? "text-[#c5693a]" : "text-[#7a6858] hover:text-[#c5693a]"}`}
+              >
+                {link}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => scrollTo("Products")}
+            className="hidden md:block bg-[#c5693a] text-white text-xs tracking-widest uppercase font-semibold px-5 py-2.5 rounded-full hover:bg-[#a8562e] transition-colors"
+          >
+            Order Now
+          </button>
+          <button className="md:hidden text-[#7a6858]" onClick={() => setMenuOpen(!menuOpen)}>
+            <Icon name={menuOpen ? "X" : "Menu"} size={22} />
+          </button>
         </div>
-        <button
-          onClick={() => scrollTo("Order")}
-          className="hidden md:block bg-[#e8c98a] text-[#0e0c0a] text-xs tracking-[0.15em] uppercase font-semibold px-5 py-2.5 hover:bg-white transition-colors"
-        >
-          Order Now
-        </button>
-        <button className="md:hidden text-white/70" onClick={() => setMenuOpen(!menuOpen)}>
-          <Icon name={menuOpen ? "X" : "Menu"} size={22} />
-        </button>
       </nav>
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#0e0c0a] flex flex-col items-center justify-center gap-8 md:hidden">
+        <div className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8">
           {NAV_LINKS.map((link) => (
-            <button key={link} onClick={() => scrollTo(link)} className="font-display text-2xl tracking-widest uppercase text-white/80 hover:text-[#e8c98a] transition-colors">
+            <button key={link} onClick={() => scrollTo(link)} className="font-display text-2xl text-[#1a1410] hover:text-[#c5693a] transition-colors">
               {link}
             </button>
           ))}
-          <button onClick={() => scrollTo("Order")} className="mt-4 bg-[#e8c98a] text-[#0e0c0a] text-sm tracking-widest uppercase font-semibold px-8 py-3">
+          <button onClick={() => scrollTo("Products")} className="mt-2 bg-[#c5693a] text-white text-sm tracking-widest uppercase font-semibold px-8 py-3 rounded-full">
             Order Now
           </button>
         </div>
@@ -122,243 +155,222 @@ export default function Index() {
       <section
         ref={(el) => { sectionRefs.current["Home"] = el; }}
         id="Home"
-        className="relative min-h-screen flex items-end pb-20 overflow-hidden"
+        className="relative min-h-screen pt-16 flex items-center overflow-hidden"
       >
-        <div className="absolute inset-0">
-          <img src={SOURDOUGH_IMG} alt="Sourdough" className="w-full h-full object-cover opacity-40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a] via-[#0e0c0a]/60 to-[#0e0c0a]/20" />
+        <div className="absolute top-0 right-0 w-[55%] h-full">
+          <img src={IMG_CHEESECAKE} alt="Cheesecake" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#faf7f4] via-[#faf7f4]/70 to-transparent" />
         </div>
-        <div className="relative z-10 container mx-auto px-8 max-w-5xl">
-          <p className="text-[#e8c98a] text-xs tracking-[0.35em] uppercase mb-6 animate-fade-in">Dartmouth, Devon — Est. 2018</p>
-          <h1 className="font-display text-6xl md:text-8xl leading-[0.9] tracking-tight mb-8 animate-fade-in" style={{animationDelay: "0.1s"}}>
-            Handcrafted<br />
-            <span className="text-[#e8c98a]">Daily.</span><br />
-            Gone by noon.
-          </h1>
-          <p className="text-white/60 max-w-md text-lg leading-relaxed mb-10 animate-fade-in" style={{animationDelay: "0.2s"}}>
-            Freshly baked artisan sourdough and flaky butter croissants, made from scratch every morning right here in Dartmouth.
-          </p>
-          <div className="flex flex-wrap gap-4 animate-fade-in" style={{animationDelay: "0.3s"}}>
-            <button onClick={() => scrollTo("Menu")} className="bg-[#e8c98a] text-[#0e0c0a] text-sm tracking-[0.15em] uppercase font-semibold px-8 py-4 hover:bg-white transition-colors">
-              See Today's Menu
-            </button>
-            <button onClick={() => scrollTo("Gallery")} className="border border-white/20 text-white/70 text-sm tracking-[0.15em] uppercase px-8 py-4 hover:border-white/50 hover:text-white transition-colors">
-              View Gallery
-            </button>
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#faf7f4]" />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-24">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 bg-[#fdf0e8] border border-[#e8c9a8] text-[#c5693a] text-xs tracking-widest uppercase font-semibold px-4 py-2 rounded-full mb-8">
+              <Icon name="Star" size={11} className="fill-[#c5693a] text-[#c5693a]" />
+              4.9 · 122 Reviews · Dartmouth, NS
+            </div>
+            <h1 className="font-display text-5xl md:text-7xl leading-[1.0] font-light mb-6 text-[#1a1410]">
+              Life is sweeter<br />
+              <span className="italic text-[#c5693a]">with cake.</span>
+            </h1>
+            <p className="text-[#7a6858] text-lg leading-relaxed mb-10 max-w-md">
+              Specialty cheesecakes, mousse cakes, cupcakes & more — handcrafted for every celebration in Dartmouth, Nova Scotia.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button onClick={() => scrollTo("Products")} className="bg-[#c5693a] text-white text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#a8562e] transition-colors">
+                Shop Now
+              </button>
+              <button onClick={() => scrollTo("Menu")} className="border border-[#c5693a] text-[#c5693a] text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#fdf0e8] transition-colors">
+                View Menu
+              </button>
+            </div>
+            <div className="mt-12 flex flex-wrap items-center gap-6 text-[#7a6858] text-sm">
+              <div className="flex items-center gap-2">
+                <Icon name="MapPin" size={14} className="text-[#c5693a]" />
+                <span>50 Eileen Stubbs Ave, Unit 112</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Icon name="Clock" size={14} className="text-[#c5693a]" />
+                <span>Open · Closes 3 pm</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-          <Icon name="ChevronDown" size={20} className="text-white/30" />
         </div>
       </section>
 
       {/* STATS STRIP */}
-      <div className="border-y border-white/8 bg-[#13110e]">
-        <div className="container mx-auto px-8 max-w-5xl grid grid-cols-2 md:grid-cols-4 divide-x divide-white/8">
-          {[["6am", "Baked fresh"], ["100%", "Artisan made"], ["8+", "Years in Dartmouth"], ["5★", "Average rating"]].map(([val, label]) => (
-            <div key={val} className="py-8 px-6 text-center">
-              <div className="font-display text-3xl text-[#e8c98a] mb-1">{val}</div>
-              <div className="text-xs tracking-widest uppercase text-white/40">{label}</div>
+      <div className="bg-[#c5693a]">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/20">
+          {[["4.9★", "Google Rating"], ["122+", "Reviews"], ["$10–60", "Price Range"], ["Pickup & Delivery", "Order Options"]].map(([val, label]) => (
+            <div key={label} className="py-6 px-6 text-center">
+              <div className="font-display text-2xl text-white font-medium mb-0.5">{val}</div>
+              <div className="text-xs tracking-widest uppercase text-white/60">{label}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* GALLERY */}
-      <section
-        ref={(el) => { sectionRefs.current["Gallery"] = el; }}
-        id="Gallery"
-        className="py-28 container mx-auto px-8 max-w-5xl"
-      >
-        <div className={`transition-all duration-700 ${isVisible("Gallery") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <p className="text-[#e8c98a] text-xs tracking-[0.35em] uppercase mb-3">Our Craft</p>
-          <h2 className="font-display text-5xl md:text-6xl mb-16">Today's Specials</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {GALLERY_IMAGES.map((img, i) => (
-              <div
-                key={i}
-                className="group relative overflow-hidden aspect-square"
-              >
-                <img
-                  src={img.src}
-                  alt={img.label}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-[#0e0c0a]/0 group-hover:bg-[#0e0c0a]/60 transition-colors duration-300 flex items-end p-4">
-                  <span className="text-white text-sm tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    {img.label}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* MENU */}
       <section
         ref={(el) => { sectionRefs.current["Menu"] = el; }}
         id="Menu"
-        className="py-28 bg-[#13110e]"
+        className="py-28"
       >
-        <div className={`container mx-auto px-8 max-w-5xl transition-all duration-700 ${isVisible("Menu") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <p className="text-[#e8c98a] text-xs tracking-[0.35em] uppercase mb-3">What We Bake</p>
-          <h2 className="font-display text-5xl md:text-6xl mb-12">Our Menu</h2>
-          <div className="flex gap-1 mb-12 flex-wrap">
-            {MENU_ITEMS.map(({ category }) => (
+        <div className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${vis("Menu") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div className="text-center mb-14">
+            <p className="text-[#c5693a] text-xs tracking-[0.35em] uppercase font-semibold mb-3">What We Make</p>
+            <h2 className="font-display text-5xl md:text-6xl font-light text-[#1a1410]">Our Specialties</h2>
+          </div>
+          <div className="flex justify-center gap-2 mb-12 flex-wrap">
+            {MENU_CATEGORIES.map(({ name, emoji }) => (
               <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2.5 text-xs tracking-[0.15em] uppercase transition-all ${
-                  activeCategory === category
-                    ? "bg-[#e8c98a] text-[#0e0c0a] font-semibold"
-                    : "border border-white/15 text-white/50 hover:border-white/30 hover:text-white/80"
+                key={name}
+                onClick={() => setActiveCategory(name)}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
+                  activeCategory === name
+                    ? "bg-[#c5693a] text-white shadow-md"
+                    : "bg-white border border-[#e8d5c0] text-[#7a6858] hover:border-[#c5693a] hover:text-[#c5693a]"
                 }`}
               >
-                {category}
+                {emoji} {name}
               </button>
             ))}
           </div>
-          {MENU_ITEMS.filter(({ category }) => category === activeCategory).map(({ items }) => (
-            <div key={activeCategory} className="space-y-0 divide-y divide-white/8">
+          {MENU_CATEGORIES.filter(({ name }) => name === activeCategory).map(({ items }) => (
+            <div key={activeCategory} className="grid md:grid-cols-2 gap-4">
               {items.map((item, i) => (
-                <div key={i} className="flex items-center justify-between py-6 group">
-                  <div>
-                    <h3 className="font-display text-xl text-white group-hover:text-[#e8c98a] transition-colors">{item.name}</h3>
-                    <p className="text-white/40 text-sm mt-1">{item.desc}</p>
+                <div key={i} className="bg-white rounded-2xl p-6 border border-[#f0e4d6] hover:border-[#c5693a]/30 hover:shadow-md transition-all group">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="font-display text-xl text-[#1a1410] group-hover:text-[#c5693a] transition-colors mb-1">{item.name}</h3>
+                      <p className="text-[#9a8878] text-sm leading-relaxed">{item.desc}</p>
+                    </div>
+                    <div className="text-[#c5693a] font-semibold text-sm whitespace-nowrap mt-0.5">{item.price}</div>
                   </div>
-                  <div className="text-[#e8c98a] font-display text-2xl ml-8">{item.price}</div>
                 </div>
               ))}
             </div>
           ))}
-          <div className="mt-12 p-6 border border-[#e8c98a]/20 bg-[#e8c98a]/5">
-            <p className="text-[#e8c98a] text-xs tracking-widest uppercase mb-1">Daily Special</p>
-            <p className="text-white/60 text-sm">Menu changes daily based on what's freshest. Follow us on Instagram or visit in person to see today's full spread.</p>
-          </div>
         </div>
       </section>
 
-      {/* ABOUT */}
+      {/* GALLERY STRIP */}
       <section
-        ref={(el) => { sectionRefs.current["About"] = el; }}
-        id="About"
-        className="py-28"
+        ref={(el) => { sectionRefs.current["Gallery"] = el; }}
+        id="Gallery"
+        className="py-8 bg-[#f5ede4]"
       >
-        <div className={`container mx-auto px-8 max-w-5xl transition-all duration-700 ${isVisible("About") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-[#e8c98a] text-xs tracking-[0.35em] uppercase mb-3">Our Story</p>
-              <h2 className="font-display text-5xl md:text-6xl mb-8 leading-tight">Made with<br />patience &amp;<br />precision.</h2>
-              <p className="text-white/55 leading-relaxed mb-6">
-                We started Dartmouth Bakes in 2018 with one belief: that proper bread takes time. Our sourdoughs ferment for 72 hours. Our croissants are laminated by hand with pure French butter, folded into 27 layers.
-              </p>
-              <p className="text-white/55 leading-relaxed mb-10">
-                Every morning we arrive before dawn, fire the ovens, and bake everything fresh. We sell out most days — and we consider that the highest compliment.
-              </p>
-              <div className="flex items-center gap-4 text-white/40 text-sm">
-                <Icon name="MapPin" size={14} className="text-[#e8c98a]" />
-                <span>14 Foss Street, Dartmouth, Devon TQ6 9DR</span>
-              </div>
-              <div className="flex items-center gap-4 text-white/40 text-sm mt-3">
-                <Icon name="Clock" size={14} className="text-[#e8c98a]" />
-                <span>Tue–Sun · 7:30am until sold out</span>
-              </div>
-            </div>
-            <div className="relative">
-              <img src={DISPLAY_IMG} alt="Bakery display" className="w-full aspect-[4/5] object-cover" />
-              <div className="absolute -bottom-4 -left-4 bg-[#e8c98a] text-[#0e0c0a] px-6 py-4">
-                <div className="font-display text-3xl">72hr</div>
-                <div className="text-xs tracking-widest uppercase font-semibold mt-0.5">Fermentation</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section
-        ref={(el) => { sectionRefs.current["Testimonials"] = el; }}
-        id="Testimonials"
-        className="py-28 bg-[#13110e]"
-      >
-        <div className={`container mx-auto px-8 max-w-5xl transition-all duration-700 ${isVisible("Testimonials") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <p className="text-[#e8c98a] text-xs tracking-[0.35em] uppercase mb-3">Reviews</p>
-          <h2 className="font-display text-5xl md:text-6xl mb-16">What people say</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {TESTIMONIALS.map((t, i) => (
-              <div
-                key={i}
-                className="p-8 border border-white/8 bg-[#0e0c0a] hover:border-[#e8c98a]/30 transition-colors duration-300"
-              >
-                <div className="flex items-center gap-1 mb-5">
-                  {Array.from({ length: t.rating }).map((_, j) => (
-                    <Icon key={j} name="Star" size={14} className="text-[#e8c98a] fill-[#e8c98a]" />
-                  ))}
+        <div className={`transition-all duration-700 ${vis("Gallery") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+          <div className="flex gap-3 px-6 overflow-x-auto pb-4 max-w-6xl mx-auto">
+            {GALLERY.map((img, i) => (
+              <div key={i} className="group relative flex-shrink-0 w-56 h-56 overflow-hidden rounded-2xl">
+                <img src={img.src} alt={img.label} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
+                  <span className="text-white text-xs font-medium">{img.label}</span>
                 </div>
-                <p className="text-white/70 leading-relaxed mb-6 text-sm">"{t.text}"</p>
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-[#e8c98a]/20 flex items-center justify-center text-[#e8c98a] text-xs font-semibold">
-                    {t.name[0]}
-                  </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS */}
+      <section
+        ref={(el) => { sectionRefs.current["Products"] = el; }}
+        id="Products"
+        className="py-28 bg-white"
+      >
+        <div className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${vis("Products") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div className="text-center mb-14">
+            <p className="text-[#c5693a] text-xs tracking-[0.35em] uppercase font-semibold mb-3">Order Online</p>
+            <h2 className="font-display text-5xl md:text-6xl font-light text-[#1a1410]">The Haligonian</h2>
+            <p className="text-[#9a8878] mt-4 max-w-md mx-auto">Our signature celebration bundles — pickup or delivery across Dartmouth & Halifax.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {PRODUCTS.map((p, i) => (
+              <div key={i} className="bg-[#faf7f4] rounded-2xl overflow-hidden border border-[#f0e4d6] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+                <div className="relative h-48 overflow-hidden">
+                  <img src={p.img} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  {p.tag && (
+                    <div className="absolute top-3 left-3 bg-[#c5693a] text-white text-xs font-semibold px-3 py-1 rounded-full">
+                      {p.tag}
+                    </div>
+                  )}
+                </div>
+                <div className="p-5 flex items-center justify-between">
                   <div>
-                    <div className="text-white text-sm font-medium">{t.name}</div>
-                    <div className="text-white/30 text-xs">{t.location}</div>
+                    <h3 className="font-display text-lg text-[#1a1410] font-medium">{p.name}</h3>
+                    <p className="text-[#9a8878] text-xs mt-0.5">{p.sub}</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-[#c5693a] font-bold text-xl">{p.price}</div>
+                    <button className="mt-1 text-xs text-[#c5693a] underline underline-offset-2 hover:text-[#a8562e] transition-colors">
+                      Order
+                    </button>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <div className="font-display text-6xl text-[#e8c98a] mb-2">4.9</div>
-            <div className="flex justify-center gap-1 mb-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Icon key={i} name="Star" size={16} className="text-[#e8c98a] fill-[#e8c98a]" />
-              ))}
-            </div>
-            <p className="text-white/30 text-xs tracking-widest uppercase">Based on 340+ reviews</p>
+          <div className="mt-10 text-center">
+            <p className="text-[#9a8878] text-sm mb-4">Need something custom? We do custom cakes, corporate events & wholesale orders.</p>
+            <button onClick={() => scrollTo("Contact")} className="border border-[#c5693a] text-[#c5693a] text-sm tracking-wider uppercase font-semibold px-8 py-3 rounded-full hover:bg-[#fdf0e8] transition-colors">
+              Request Custom Order
+            </button>
           </div>
         </div>
       </section>
 
-      {/* ORDER */}
+      {/* REVIEWS */}
       <section
-        ref={(el) => { sectionRefs.current["Order"] = el; }}
-        id="Order"
-        className="py-28 relative overflow-hidden"
+        ref={(el) => { sectionRefs.current["Reviews"] = el; }}
+        id="Reviews"
+        className="py-28 bg-[#faf7f4]"
       >
-        <div className="absolute inset-0">
-          <img src={CROISSANT_IMG} alt="Croissants" className="w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0e0c0a] via-transparent to-[#0e0c0a]" />
-        </div>
-        <div className={`relative z-10 container mx-auto px-8 max-w-3xl text-center transition-all duration-700 ${isVisible("Order") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <p className="text-[#e8c98a] text-xs tracking-[0.35em] uppercase mb-4">Reserve Your Loaf</p>
-          <h2 className="font-display text-5xl md:text-7xl mb-6 leading-tight">Don't miss out.<br />Order ahead.</h2>
-          <p className="text-white/50 max-w-xl mx-auto mb-12 text-lg leading-relaxed">
-            Pre-order your favourites before 6pm for next morning collection. We bake to order — guarantee yours before the queue.
-          </p>
-          <div className="grid md:grid-cols-2 gap-4 max-w-lg mx-auto">
-            <input
-              type="text"
-              placeholder="Your name"
-              className="w-full bg-white/5 border border-white/15 text-white placeholder:text-white/25 px-5 py-4 text-sm focus:outline-none focus:border-[#e8c98a]/50 transition-colors"
-            />
-            <input
-              type="tel"
-              placeholder="Phone / WhatsApp"
-              className="w-full bg-white/5 border border-white/15 text-white placeholder:text-white/25 px-5 py-4 text-sm focus:outline-none focus:border-[#e8c98a]/50 transition-colors"
-            />
+        <div className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${vis("Reviews") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div className="text-center mb-6">
+            <p className="text-[#c5693a] text-xs tracking-[0.35em] uppercase font-semibold mb-3">What Customers Say</p>
+            <h2 className="font-display text-5xl md:text-6xl font-light text-[#1a1410]">People love us</h2>
           </div>
-          <div className="mt-4 max-w-lg mx-auto">
-            <textarea
-              placeholder="What would you like? (e.g. 1 sourdough, 2 croissants…)"
-              rows={3}
-              className="w-full bg-white/5 border border-white/15 text-white placeholder:text-white/25 px-5 py-4 text-sm focus:outline-none focus:border-[#e8c98a]/50 transition-colors resize-none"
-            />
+          <div className="flex items-center justify-center gap-2 mb-14">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Icon key={i} name="Star" size={20} className="text-[#f5a623] fill-[#f5a623]" />
+            ))}
+            <span className="font-display text-2xl font-semibold text-[#1a1410] ml-2">4.9</span>
+            <span className="text-[#9a8878] text-sm ml-1">· 122 Google Reviews</span>
           </div>
-          <button className="mt-6 bg-[#e8c98a] text-[#0e0c0a] text-sm tracking-[0.15em] uppercase font-semibold px-12 py-4 hover:bg-white transition-colors w-full md:w-auto">
-            Place My Order
-          </button>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {REVIEWS.map((r, i) => (
+              <div key={i} className="bg-white rounded-2xl p-6 border border-[#f0e4d6] hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-1 mb-4">
+                  {Array.from({ length: r.stars }).map((_, j) => (
+                    <Icon key={j} name="Star" size={13} className="text-[#f5a623] fill-[#f5a623]" />
+                  ))}
+                </div>
+                <p className="text-[#4a3c30] text-sm leading-relaxed mb-5">"{r.text}"</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[#fdf0e8] flex items-center justify-center text-[#c5693a] text-sm font-bold">
+                    {r.name[0]}
+                  </div>
+                  <div>
+                    <div className="text-[#1a1410] text-sm font-semibold">{r.name}</div>
+                    <div className="text-[#9a8878] text-xs">{r.date}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[#c5693a] text-sm font-semibold hover:underline"
+            >
+              <Icon name="ExternalLink" size={14} />
+              Read all 122 reviews on Google
+            </a>
+          </div>
         </div>
       </section>
 
@@ -366,41 +378,86 @@ export default function Index() {
       <section
         ref={(el) => { sectionRefs.current["Contact"] = el; }}
         id="Contact"
-        className="py-28 bg-[#13110e]"
+        className="py-28 bg-white"
       >
-        <div className={`container mx-auto px-8 max-w-5xl transition-all duration-700 ${isVisible("Contact") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <div className="grid md:grid-cols-3 gap-12">
-            <div className="md:col-span-1">
-              <p className="text-[#e8c98a] text-xs tracking-[0.35em] uppercase mb-3">Find Us</p>
-              <h2 className="font-display text-4xl mb-8 leading-tight">Come<br />say hello.</h2>
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-center gap-2 text-white/40 text-xs tracking-widest uppercase mb-2">
-                    <Icon name="MapPin" size={12} className="text-[#e8c98a]" /> Address
+        <div className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${vis("Contact") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div className="grid md:grid-cols-2 gap-16 items-start">
+            <div>
+              <p className="text-[#c5693a] text-xs tracking-[0.35em] uppercase font-semibold mb-3">Get in Touch</p>
+              <h2 className="font-display text-5xl font-light text-[#1a1410] mb-8 leading-tight">
+                Let's create<br />something<br /><span className="italic text-[#c5693a]">delectable.</span>
+              </h2>
+              <div className="space-y-5">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#fdf0e8] flex items-center justify-center flex-shrink-0">
+                    <Icon name="MapPin" size={16} className="text-[#c5693a]" />
                   </div>
-                  <p className="text-white/70 text-sm leading-relaxed">14 Foss Street<br />Dartmouth, Devon<br />TQ6 9DR</p>
+                  <div>
+                    <div className="text-xs tracking-widest uppercase text-[#9a8878] mb-1">Location</div>
+                    <p className="text-[#1a1410] text-sm leading-relaxed">50 Eileen Stubbs Ave, Unit 112<br />Dartmouth, NS B3B 0M7</p>
+                  </div>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2 text-white/40 text-xs tracking-widest uppercase mb-2">
-                    <Icon name="Clock" size={12} className="text-[#e8c98a]" /> Hours
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#fdf0e8] flex items-center justify-center flex-shrink-0">
+                    <Icon name="Clock" size={16} className="text-[#c5693a]" />
                   </div>
-                  <p className="text-white/70 text-sm leading-relaxed">Tue – Friday · 7:30am – 2pm<br />Sat – Sunday · 7:30am – 1pm<br />Monday · Closed</p>
+                  <div>
+                    <div className="text-xs tracking-widest uppercase text-[#9a8878] mb-1">Hours</div>
+                    <p className="text-[#1a1410] text-sm">Open daily · Closes 3:00 pm</p>
+                  </div>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2 text-white/40 text-xs tracking-widest uppercase mb-2">
-                    <Icon name="Phone" size={12} className="text-[#e8c98a]" /> Contact
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#fdf0e8] flex items-center justify-center flex-shrink-0">
+                    <Icon name="Phone" size={16} className="text-[#c5693a]" />
                   </div>
-                  <p className="text-white/70 text-sm">hello@dartmouthbakes.co.uk</p>
+                  <div>
+                    <div className="text-xs tracking-widest uppercase text-[#9a8878] mb-1">Phone</div>
+                    <p className="text-[#1a1410] text-sm">(902) 468-2700</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#fdf0e8] flex items-center justify-center flex-shrink-0">
+                    <Icon name="Globe" size={16} className="text-[#c5693a]" />
+                  </div>
+                  <div>
+                    <div className="text-xs tracking-widest uppercase text-[#9a8878] mb-1">Website</div>
+                    <p className="text-[#1a1410] text-sm">delectabledesserts.ca</p>
+                  </div>
                 </div>
               </div>
+              <div className="mt-10 p-5 bg-[#fdf0e8] rounded-2xl border border-[#e8c9a8]">
+                <p className="text-[#c5693a] text-xs tracking-widest uppercase font-semibold mb-2">Pickup & Delivery</p>
+                <p className="text-[#7a6858] text-sm">We offer in-store pickup and local delivery across Dartmouth & Halifax. Wholesale and catering available.</p>
+              </div>
             </div>
-            <div className="md:col-span-2 border border-white/8 p-8">
-              <h3 className="font-display text-2xl mb-6">Send us a message</h3>
+            <div className="bg-[#faf7f4] rounded-3xl p-8 border border-[#f0e4d6]">
+              <h3 className="font-display text-2xl text-[#1a1410] mb-6">Send a message</h3>
               <div className="space-y-4">
-                <input type="text" placeholder="Name" className="w-full bg-white/3 border border-white/10 text-white placeholder:text-white/25 px-4 py-3 text-sm focus:outline-none focus:border-[#e8c98a]/40 transition-colors" />
-                <input type="email" placeholder="Email" className="w-full bg-white/3 border border-white/10 text-white placeholder:text-white/25 px-4 py-3 text-sm focus:outline-none focus:border-[#e8c98a]/40 transition-colors" />
-                <textarea rows={4} placeholder="Your message…" className="w-full bg-white/3 border border-white/10 text-white placeholder:text-white/25 px-4 py-3 text-sm focus:outline-none focus:border-[#e8c98a]/40 transition-colors resize-none" />
-                <button className="bg-[#e8c98a] text-[#0e0c0a] text-xs tracking-[0.15em] uppercase font-semibold px-8 py-3 hover:bg-white transition-colors">
+                <input
+                  type="text"
+                  placeholder="Your name"
+                  className="w-full bg-white border border-[#e8d5c0] text-[#1a1410] placeholder:text-[#c4b0a0] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors"
+                />
+                <input
+                  type="email"
+                  placeholder="Email address"
+                  className="w-full bg-white border border-[#e8d5c0] text-[#1a1410] placeholder:text-[#c4b0a0] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors"
+                />
+                <select className="w-full bg-white border border-[#e8d5c0] text-[#7a6858] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors">
+                  <option value="">What are you ordering?</option>
+                  <option>Custom Cake</option>
+                  <option>Cheesecake</option>
+                  <option>Cupcakes</option>
+                  <option>Corporate / Wholesale</option>
+                  <option>Catering / Event</option>
+                  <option>Other</option>
+                </select>
+                <textarea
+                  rows={4}
+                  placeholder="Tell us about your occasion, size, flavour preferences…"
+                  className="w-full bg-white border border-[#e8d5c0] text-[#1a1410] placeholder:text-[#c4b0a0] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors resize-none"
+                />
+                <button className="w-full bg-[#c5693a] text-white text-sm tracking-wider uppercase font-semibold py-4 rounded-xl hover:bg-[#a8562e] transition-colors">
                   Send Message
                 </button>
               </div>
@@ -410,16 +467,29 @@ export default function Index() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-white/8 py-10">
-        <div className="container mx-auto px-8 max-w-5xl flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="font-display text-lg tracking-[0.2em] uppercase text-[#e8c98a]">
-            Dartmouth<span className="text-white/30 mx-2">×</span>Bakes
+      <footer className="bg-[#1a1410] py-12">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#c5693a] flex items-center justify-center">
+                <span className="text-white text-sm font-bold">DD</span>
+              </div>
+              <div>
+                <div className="font-display text-white text-base font-medium">Delectable Desserts</div>
+                <div className="text-white/40 text-xs">Specialty Bakery · Dartmouth, NS</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-6 text-white/40 text-xs tracking-widest uppercase">
+              {NAV_LINKS.map((link) => (
+                <button key={link} onClick={() => scrollTo(link)} className="hover:text-[#c5693a] transition-colors">
+                  {link}
+                </button>
+              ))}
+            </div>
           </div>
-          <p className="text-white/25 text-xs tracking-widest">© 2026 Dartmouth Bakes · Handcrafted in Devon</p>
-          <div className="flex items-center gap-6 text-white/30 text-xs tracking-widest uppercase">
-            <button onClick={() => scrollTo("Menu")} className="hover:text-[#e8c98a] transition-colors">Menu</button>
-            <button onClick={() => scrollTo("Order")} className="hover:text-[#e8c98a] transition-colors">Order</button>
-            <button onClick={() => scrollTo("Contact")} className="hover:text-[#e8c98a] transition-colors">Contact</button>
+          <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p className="text-white/25 text-xs">© 2026 Delectable Desserts Specialty Bakery · All rights reserved</p>
+            <p className="text-white/25 text-xs">(902) 468-2700 · delectabledesserts.ca</p>
           </div>
         </div>
       </footer>
