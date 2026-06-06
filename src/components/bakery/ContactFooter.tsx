@@ -63,17 +63,29 @@ export default function ContactFooter({ sectionRef, scrollTo, vis }: ContactFoot
                   </div>
                 </div>
               </div>
-              <div className="mt-10 p-5 bg-[#fdf0e8] rounded-2xl border border-[#e8c9a8]">
-                <p className="text-[#c5693a] text-xs tracking-widest uppercase font-semibold mb-2">Pickup & Delivery</p>
-                <p className="text-[#7a6858] text-sm">We offer in-store pickup and local delivery across Dartmouth & Halifax. Wholesale and catering available.</p>
+              <div className="mt-10 space-y-3">
+                <div className="p-5 bg-[#fdf0e8] rounded-2xl border border-[#e8c9a8]">
+                  <p className="text-[#c5693a] text-xs tracking-widest uppercase font-semibold mb-2">Pickup & Delivery</p>
+                  <p className="text-[#7a6858] text-sm">In-store pickup and local delivery available across Dartmouth & Halifax. Order online or call us directly.</p>
+                </div>
+                <div className="p-5 bg-[#fdf0e8] rounded-2xl border border-[#e8c9a8]">
+                  <p className="text-[#c5693a] text-xs tracking-widest uppercase font-semibold mb-2">Retail · Wholesale · Catering</p>
+                  <p className="text-[#7a6858] text-sm">We serve individuals, businesses and events of all sizes. Contact us for wholesale pricing and catering packages.</p>
+                </div>
               </div>
             </div>
             <div className="bg-[#faf7f4] rounded-3xl p-8 border border-[#f0e4d6]">
-              <h3 className="font-display text-2xl text-[#1a1410] mb-6">Send a message</h3>
+              <h3 className="font-display text-2xl text-[#1a1410] mb-2">Place an order</h3>
+              <p className="text-[#9a8878] text-sm mb-6">Fill in the form and we'll get back to you within 24 hours to confirm your order.</p>
               <div className="space-y-4">
                 <input
                   type="text"
                   placeholder="Your name"
+                  className="w-full bg-white border border-[#e8d5c0] text-[#1a1410] placeholder:text-[#c4b0a0] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors"
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone number"
                   className="w-full bg-white border border-[#e8d5c0] text-[#1a1410] placeholder:text-[#c4b0a0] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors"
                 />
                 <input
@@ -83,21 +95,31 @@ export default function ContactFooter({ sectionRef, scrollTo, vis }: ContactFoot
                 />
                 <select className="w-full bg-white border border-[#e8d5c0] text-[#7a6858] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors">
                   <option value="">What are you ordering?</option>
+                  <option>Haligonian Bundle (with decoration)</option>
+                  <option>Haligonian Bundle (no decoration)</option>
                   <option>Custom Cake</option>
                   <option>Cheesecake</option>
                   <option>Cupcakes</option>
+                  <option>Mini Cake / Cheesecake Sampler</option>
+                  <option>Scones / Macarons</option>
                   <option>Corporate / Wholesale</option>
                   <option>Catering / Event</option>
                   <option>Other</option>
                 </select>
+                <select className="w-full bg-white border border-[#e8d5c0] text-[#7a6858] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors">
+                  <option value="">Pickup or Delivery?</option>
+                  <option>Pickup — 50 Eileen Stubbs Ave, Dartmouth</option>
+                  <option>Delivery — Dartmouth / Halifax</option>
+                </select>
                 <textarea
-                  rows={4}
-                  placeholder="Tell us about your occasion, size, flavour preferences…"
+                  rows={3}
+                  placeholder="Occasion, date needed, flavour preferences, special requests…"
                   className="w-full bg-white border border-[#e8d5c0] text-[#1a1410] placeholder:text-[#c4b0a0] px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:border-[#c5693a] transition-colors resize-none"
                 />
                 <button className="w-full bg-[#c5693a] text-white text-sm tracking-wider uppercase font-semibold py-4 rounded-xl hover:bg-[#a8562e] transition-colors">
-                  Send Message
+                  Submit Order Request
                 </button>
+                <p className="text-[#c4b0a0] text-xs text-center">We'll confirm availability and payment details by phone or email.</p>
               </div>
             </div>
           </div>

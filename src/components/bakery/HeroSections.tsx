@@ -11,30 +11,45 @@ const MENU_CATEGORIES = [
     name: "Cheesecakes",
     emoji: "🍰",
     items: [
-      { name: "Chocolate Cheesecake", desc: "Rich dark chocolate ganache on a chocolate cookie crust", price: "from $35" },
-      { name: "Passion Fruit Cheesecake", desc: "Tropical passion fruit glaze, light & tangy", price: "from $35" },
-      { name: "Salted Caramel Cheesecake", desc: "Buttery caramel ribbons, fleur de sel finish", price: "from $35" },
-      { name: "Peanut Butter Cheesecake", desc: "Silky peanut butter mousse, chocolate drizzle", price: "from $35" },
+      { name: "Chocolate Cheesecake", desc: "Decadent dark chocolate on a chocolate cookie crust — a customer favourite", price: "from $35" },
+      { name: "Passion Fruit Cheesecake", desc: "Bright tropical passion fruit glaze, light and refreshingly tangy", price: "from $35" },
+      { name: "Salted Caramel Cheesecake", desc: "Ribbons of buttery caramel with a delicate fleur de sel finish", price: "from $35" },
+      { name: "Peanut Butter Cheesecake", desc: "Silky peanut butter mousse with a rich chocolate drizzle", price: "from $35" },
+      { name: "Mini Cheesecake Sampler", desc: "A selection of our best cheesecake flavours, individually portioned", price: "from $30" },
     ],
   },
   {
-    name: "Layer Cakes",
+    name: "Layer & Mousse Cakes",
     emoji: "🎂",
     items: [
-      { name: "The Darkside", desc: "Triple chocolate mousse, deeply indulgent", price: "from $60" },
-      { name: "White Chocolate Raspberry", desc: "Fluffy layers, fresh raspberry compote", price: "from $60" },
-      { name: "Rainbow Haven", desc: "Vibrant rainbow layers, vanilla buttercream", price: "from $55" },
-      { name: "Lemon Blueberry", desc: "Bright lemon curd, wild blueberry compote", price: "from $55" },
+      { name: "The Darkside", desc: "Triple chocolate mousse cake — deeply indulgent, intensely chocolatey", price: "from $60" },
+      { name: "White Chocolate Raspberry", desc: "Light fluffy layers with fresh raspberry compote and white chocolate", price: "from $60" },
+      { name: "Rainbow Haven", desc: "Vibrant rainbow layers with classic vanilla buttercream frosting", price: "from $55" },
+      { name: "Lemon Blueberry", desc: "Bright lemon curd paired with a wild blueberry compote", price: "from $55" },
+      { name: "Carrot Cake", desc: "Moist spiced carrot cake with smooth cream cheese frosting", price: "from $55" },
+      { name: "Death by Chocolate", desc: "Rich mousse, chocolate sponge — for serious chocolate lovers", price: "from $60" },
     ],
   },
   {
     name: "Cupcakes & Minis",
     emoji: "🧁",
     items: [
-      { name: "Cupcake Dozen", desc: "Choice of flavors, swirled buttercream, custom decoration", price: "from $36" },
-      { name: "Mini Cake Sampler", desc: "Assorted mini cakes — perfect for events", price: "from $40" },
-      { name: "Mini Cheesecake Sampler", desc: "6 flavors, individually portioned", price: "from $30" },
-      { name: "Blueberry Scones", desc: "Buttery, sweet, legendary. Order early — sell out fast!", price: "from $12" },
+      { name: "Cupcake Dozen", desc: "Choice of flavours with swirled buttercream and custom decoration", price: "from $36" },
+      { name: "Vegan Cupcakes", desc: "100% plant-based cupcakes — moist, fluffy and full of flavour", price: "from $36" },
+      { name: "Mini Cake Sampler", desc: "Assorted mini layer cakes — perfect for parties and corporate events", price: "from $40" },
+      { name: "Blueberry Scones", desc: "Buttery, sweet, legendary. Our blueberry scones are a must-try!", price: "from $12" },
+      { name: "Macarons", desc: "Delicate French macarons in seasonal flavours", price: "from $18" },
+      { name: "Party Tray", desc: "Mixed sweets tray: cookies, mini tarts, macarons and scones", price: "from $45" },
+    ],
+  },
+  {
+    name: "Specialty & Custom",
+    emoji: "✨",
+    items: [
+      { name: "Custom Birthday Cake", desc: "Fully custom design and flavour — order 5–7 days in advance", price: "from $60" },
+      { name: "Wedding & Event Cakes", desc: "Multi-tier custom cakes for weddings, showers and corporate events", price: "Contact us" },
+      { name: "Corporate Catering", desc: "Wholesale and catering packages for offices and events of any size", price: "Contact us" },
+      { name: "Mango Mousse Cake", desc: "Tropical mango mousse on a light sponge — a seasonal specialty", price: "from $55" },
     ],
   },
 ];
@@ -78,16 +93,17 @@ export default function HeroSections({ sectionRef, scrollTo, vis }: HeroSections
               4.9 · 122 Reviews · Dartmouth, NS
             </div>
             <h1 className="font-display text-5xl md:text-7xl leading-[1.0] font-light mb-6 text-[#1a1410]">
-              Life is sweeter<br />
-              <span className="italic text-[#c5693a]">with cake.</span>
+              We offer<br />
+              <span className="italic text-[#c5693a]">delectable desserts</span><br />
+              for any occasion.
             </h1>
             <p className="text-[#7a6858] text-lg leading-relaxed mb-10 max-w-md">
-              Specialty cheesecakes, mousse cakes, cupcakes & more — handcrafted for every celebration in Dartmouth, Nova Scotia.
+              Specialising in cheesecakes, mousse & truffle cakes, buttercream layer cakes, cupcakes, mini cakes and more. Retail, wholesale and catering options available.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="https://delectabledesserts.ca" target="_blank" rel="noopener noreferrer" className="bg-[#c5693a] text-white text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#a8562e] transition-colors">
-                Shop Now
-              </a>
+              <button onClick={() => scrollTo("Products")} className="bg-[#c5693a] text-white text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#a8562e] transition-colors">
+                Order Now
+              </button>
               <button onClick={() => scrollTo("Menu")} className="border border-[#c5693a] text-[#c5693a] text-sm tracking-wider uppercase font-semibold px-8 py-4 rounded-full hover:bg-[#fdf0e8] transition-colors">
                 View Menu
               </button>
@@ -95,7 +111,7 @@ export default function HeroSections({ sectionRef, scrollTo, vis }: HeroSections
             <div className="mt-12 flex flex-wrap items-center gap-6 text-[#7a6858] text-sm">
               <div className="flex items-center gap-2">
                 <Icon name="MapPin" size={14} className="text-[#c5693a]" />
-                <span>50 Eileen Stubbs Ave, Unit 112</span>
+                <span>50 Eileen Stubbs Ave, Unit 112, Dartmouth NS</span>
               </div>
               <div className="flex items-center gap-2">
                 <Icon name="Clock" size={14} className="text-[#c5693a]" />
@@ -109,9 +125,14 @@ export default function HeroSections({ sectionRef, scrollTo, vis }: HeroSections
       {/* STATS STRIP */}
       <div className="bg-[#c5693a]">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/20">
-          {[["4.9★", "Google Rating"], ["122+", "Reviews"], ["$10–60", "Price Range"], ["Pickup & Delivery", "Order Options"]].map(([val, label]) => (
+          {[
+            ["4.9★", "Google Rating"],
+            ["122+", "Happy Customers"],
+            ["Retail & Wholesale", "Options Available"],
+            ["Pickup & Delivery", "Halifax & Dartmouth"],
+          ].map(([val, label]) => (
             <div key={label} className="py-6 px-6 text-center">
-              <div className="font-display text-2xl text-white font-medium mb-0.5">{val}</div>
+              <div className="font-display text-xl md:text-2xl text-white font-medium mb-0.5">{val}</div>
               <div className="text-xs tracking-widest uppercase text-white/60">{label}</div>
             </div>
           ))}
@@ -126,8 +147,11 @@ export default function HeroSections({ sectionRef, scrollTo, vis }: HeroSections
       >
         <div className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${vis("Menu") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <div className="text-center mb-14">
-            <p className="text-[#c5693a] text-xs tracking-[0.35em] uppercase font-semibold mb-3">What We Make</p>
-            <h2 className="font-display text-5xl md:text-6xl font-light text-[#1a1410]">Our Specialties</h2>
+            <p className="text-[#c5693a] text-xs tracking-[0.35em] uppercase font-semibold mb-3">Our Specialties</p>
+            <h2 className="font-display text-5xl md:text-6xl font-light text-[#1a1410]">What We Make</h2>
+            <p className="text-[#9a8878] mt-4 max-w-lg mx-auto text-sm leading-relaxed">
+              Everything is made fresh to order using quality ingredients. Not too sweet, not too bland — the perfect balance every time.
+            </p>
           </div>
           <div className="flex justify-center gap-2 mb-12 flex-wrap">
             {MENU_CATEGORIES.map(({ name, emoji }) => (
